@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cath Mendoza — Virtual Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #0d0a0b;
+    --charcoal:#1c1718;
+    --velvet:  #6b1a2a;
+    --velvet-deep: #4a0f1c;
+    --velvet-light: #f5e8eb;
+    --velvet-mid:  #8b2438;
+    --gold:    #c9933a;
+    --gold-light: #f9f0dc;
+    --gold-pale:  #fdf7ee;
+    --ivory:   #f7f3ec;
+    --ivory-mid: #ede8df;
+    --ink:     #1c1718;
+    --ink-mid: #4a4246;
+    --ink-light:#8a8086;
+    --border:  rgba(28,23,24,0.1);
+    --border-strong: rgba(28,23,24,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,10,11,0.96);
+    backdrop-filter: blur(10px);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+    border-bottom: 1px solid rgba(201,147,58,0.2);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--gold); text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 12px; color: rgba(255,255,255,0.55);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--velvet); color: #fff;
+    padding: 9px 22px; border-radius: 4px;
+    text-decoration: none; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    transition: background 0.2s; border: 1px solid var(--velvet-mid);
+  }
+  .nav-cta:hover { background: var(--velvet-mid); }
+
+  /* ── HERO ── */
+  .hero-wrap {
+    background: var(--black);
+    position: relative; overflow: hidden;
+  }
+  .hero-wrap::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(107,26,42,0.35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero {
+    max-width: 1100px; margin: 0 auto;
+    padding: 90px 48px 80px;
+    display: grid; grid-template-columns: 1fr 320px; gap: 72px;
+    align-items: center; position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 28px; height: 1px; background: var(--gold); display: block;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px; font-weight: 600; line-height: 1.05;
+    color: #fff; margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-role {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  .hero-desc {
+    font-size: 15.5px; color: rgba(255,255,255,0.65);
+    max-width: 480px; margin-bottom: 36px; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--velvet); color: #fff;
+    padding: 13px 30px; border-radius: 4px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s; border: 1px solid var(--velvet-mid);
+  }
+  .btn-primary:hover { background: var(--velvet-mid); }
+  .btn-outline {
+    border: 1px solid rgba(201,147,58,0.5); color: var(--gold);
+    padding: 13px 28px; border-radius: 4px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    background: transparent; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(201,147,58,0.08); border-color: var(--gold); }
+
+  /* ── PROFILE CARD ── */
+  .profile-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,147,58,0.25);
+    border-radius: 16px; padding: 32px 26px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .profile-photo-wrap {
+    width: 140px; height: 140px; border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 2px solid var(--gold);
+    overflow: hidden; position: relative;
+    box-shadow: 0 0 0 6px rgba(201,147,58,0.12);
+  }
+  .profile-photo-wrap img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  }
+  .profile-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: #fff; margin-bottom: 4px;
+  }
+  .profile-title { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 22px;
+    text-transform: uppercase; letter-spacing: 0.08em; }
+  .profile-divider { border: none; border-top: 1px solid rgba(201,147,58,0.2); margin-bottom: 20px; }
+  .profile-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.05); border-radius: 8px;
+    padding: 12px 8px; text-align: center;
+    border: 1px solid rgba(201,147,58,0.15);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 10.5px; color: rgba(255,255,255,0.4); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.05em; }
+  .profile-badges { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+  .badge {
+    background: rgba(107,26,42,0.4); color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(107,26,42,0.6);
+    border-radius: 3px; font-size: 11px; padding: 5px 11px;
+    font-weight: 400; letter-spacing: 0.04em;
+  }
+  .badge.gold {
+    background: rgba(201,147,58,0.15); color: var(--gold);
+    border-color: rgba(201,147,58,0.35);
+  }
+
+  /* ── WINS BANNER ── */
+  .wins-banner {
+    background: var(--velvet-deep);
+    border-top: 1px solid rgba(201,147,58,0.2);
+    border-bottom: 1px solid rgba(201,147,58,0.2);
+    padding: 32px 48px;
+  }
+  .wins-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 0; align-items: center;
+  }
+  .win-item {
+    text-align: center; padding: 0 32px;
+    border-right: 1px solid rgba(201,147,58,0.2);
+  }
+  .win-item:last-child { border-right: none; }
+  .win-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 700; color: var(--gold);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .win-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  /* ── SECTIONS ── */
+  .section { max-width: 1100px; margin: 0 auto; padding: 80px 48px; }
+  .divider { border: none; border-top: 1px solid var(--border); }
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 500; margin-bottom: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 40px;
+    height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 600; margin-bottom: 10px;
+    line-height: 1.15; color: var(--ink);
+  }
+  .section-sub {
+    color: var(--ink-mid); font-size: 15px;
+    max-width: 520px; margin-bottom: 44px; line-height: 1.75;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+  }
+  .service-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px 22px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--velvet);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .service-card:hover { border-color: rgba(107,26,42,0.3); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    font-size: 26px; margin-bottom: 16px; display: block;
+  }
+  .service-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 18px; margin-bottom: 10px; color: var(--ink);
+  }
+  .service-card p { font-size: 13.5px; color: var(--ink-mid); line-height: 1.7; }
+
+  /* ── SKILLS ── */
+  .skills-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+  .skill-tag {
+    background: #fff; border: 1px solid var(--border-strong);
+    border-radius: 3px; padding: 8px 18px;
+    font-size: 13px; color: var(--ink-mid);
+    letter-spacing: 0.03em;
+  }
+  .skill-tag.featured {
+    background: var(--velvet-light); border-color: rgba(107,26,42,0.3);
+    color: var(--velvet-deep); font-weight: 500;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(2,1fr); gap: 18px;
+  }
+  .portfolio-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .portfolio-card:hover { border-color: rgba(107,26,42,0.3); transform: translateY(-2px); }
+  .portfolio-card.wide { grid-column: span 2; }
+  .p-top {
+    padding: 26px 26px 0;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  }
+  .p-icon {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: var(--velvet-light); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .p-type {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--gold); font-weight: 500; margin-bottom: 6px;
+  }
+  .p-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px; font-weight: 600; color: var(--ink);
+  }
+  .p-body { padding: 14px 26px 26px; }
+  .p-desc { font-size: 14px; color: var(--ink-mid); line-height: 1.72; }
+  .p-result {
+    margin-top: 16px; padding: 13px 16px;
+    background: var(--gold-pale); border-left: 3px solid var(--gold);
+    font-size: 13.5px; color: var(--gold); font-weight: 500; border-radius: 0 6px 6px 0;
+  }
+  .p-result span { color: var(--ink-mid); font-weight: 400; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 10px;
+    bottom: 10px; width: 1px; background: var(--border-strong);
+  }
+  .timeline-item { position: relative; margin-bottom: 42px; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -27px; top: 9px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--velvet); border: 2px solid var(--ivory);
+  }
+  .t-meta { font-size: 11px; color: var(--ink-light); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 7px; }
+  .t-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; margin-bottom: 4px; color: var(--ink);
+  }
+  .t-role { font-size: 13px; color: var(--velvet); font-weight: 500;
+    margin-bottom: 12px; letter-spacing: 0.02em; }
+  .t-desc { font-size: 14px; color: var(--ink-mid); line-height: 1.75; }
+  .t-tag {
+    display: inline-block;
+    font-size: 11px; padding: 4px 14px; border-radius: 3px;
+    margin-top: 12px; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .t-tag.active { background: var(--velvet-light); color: var(--velvet-deep); }
+  .t-tag.gold { background: var(--gold-light); color: var(--gold); }
+  .t-tag.open { background: #e8f4ee; color: #1a6640; }
+
+  /* ── CTA ── */
+  .cta-wrap {
+    background: var(--black); border-radius: 16px;
+    padding: 72px 60px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-wrap::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(107,26,42,0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-wrap > * { position: relative; z-index: 1; }
+  .cta-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--gold); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 20px; display: block;
+  }
+  .cta-wrap h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px; font-weight: 600; color: #fff;
+    line-height: 1.1; margin-bottom: 18px;
+  }
+  .cta-wrap h2 em { font-style: italic; color: var(--gold); }
+  .cta-wrap p {
+    color: rgba(255,255,255,0.55); font-size: 15.5px;
+    max-width: 430px; margin: 0 auto 36px; line-height: 1.75;
+  }
+  .cta-email {
+    display: inline-block; color: var(--gold); font-size: 19px;
+    font-weight: 400; text-decoration: none; font-family: 'Cormorant Garamond', serif;
+    border-bottom: 1px solid rgba(201,147,58,0.4);
+    padding-bottom: 4px; margin-bottom: 32px;
+    letter-spacing: 0.02em; transition: border-color 0.2s;
+  }
+  .cta-email:hover { border-color: var(--gold); }
+  .cta-buttons {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+  .cta-btn {
+    background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px; padding: 12px 26px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: rgba(255,255,255,0.13); }
+  .cta-btn.primary {
+    background: var(--velvet); border-color: var(--velvet-mid); color: #fff;
+  }
+  .cta-btn.primary:hover { background: var(--velvet-mid); }
+
+  /* ── FOOTER ── */
+  .footer-wrap {
+    background: var(--black);
+    border-top: 1px solid rgba(201,147,58,0.15);
+  }
+  footer {
+    max-width: 1100px; margin: 0 auto;
+    padding: 26px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+  .footer-gold { color: var(--gold); opacity: 0.7; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 820px) {
+    nav { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; padding: 56px 24px 48px; gap: 44px; }
+    .hero h1 { font-size: 44px; }
+    .profile-card { max-width: 340px; }
+    .wins-inner { grid-template-columns: 1fr; gap: 24px; }
+    .win-item { border-right: none; border-bottom: 1px solid rgba(201,147,58,0.2); padding: 0 0 24px; }
+    .win-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .section { padding: 56px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-card.wide { grid-column: span 1; }
+    .cta-wrap { padding: 48px 28px; }
+    .cta-wrap h2 { font-size: 36px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 22px 24px; }
+    .nav-links { display: none; }
+    .wins-banner { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Cath Mendoza</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:therine.serenity@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Available for new clients</div>
+      <h1>Virtual Assistant<br>who <em>gets results.</em></h1>
+      <p class="hero-role">Philippines · English Fluent · Multi-timezone</p>
+      <p class="hero-desc">From closing a ,000 sales week to landing a commercial contract for two buildings — I bring hustle, initiative, and reliability to every client I work with. I'm more than admin support: I'm the person who helps your business grow.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:therine.serenity@gmail.com">Get in touch</a>
+        <a class="btn-outline" href="#portfolio">See my work</a>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-photo-wrap">
+        <img src="data:image/jpeg;base64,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" alt="Cath Mendoza — Virtual Assistant">
+      </div>
+      <div class="profile-name">Cath Mendoza</div>
+      <div class="profile-title">Virtual Assistant · Philippines</div>
+      <hr class="profile-divider">
+      <div class="profile-stats">
+        <div class="stat">
+          <div class="stat-num">$5K</div>
+          <div class="stat-label">Sales in 2 days</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">States managed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Buildings closed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Industries served</div>
+        </div>
+      </div>
+      <div class="profile-badges">
+        <span class="badge">Scheduling</span>
+        <span class="badge">Customer Service</span>
+        <span class="badge gold">Sales</span>
+        <span class="badge">Admin</span>
+        <span class="badge gold">Lead Gen</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WINS BANNER -->
+<div class="wins-banner">
+  <div class="wins-inner">
+    <div class="win-item">
+      <div class="win-num">$5,000</div>
+      <div class="win-desc">In revenue generated in just two days for a service business client</div>
+    </div>
+    <div class="win-item">
+      <div class="win-num">2 Buildings</div>
+      <div class="win-desc">Commercial cleaning contract closed for a car rental facility in Jackson, MS</div>
+    </div>
+    <div class="win-item">
+      <div class="win-num">Multi-state</div>
+      <div class="win-desc">Active US client with operations running across Mississippi and Texas</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<hr class="divider">
+<div class="section" id="services">
+  <div class="section-label">What I do</div>
+  <div class="section-title">Services</div>
+  <p class="section-sub">I work across industries — wherever there's a need for reliable, proactive virtual support that actually moves the needle.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📅</span>
+      <h4>Scheduling & Booking</h4>
+      <p>Calendar management, appointment booking, job dispatch, recurring client tracking, and confirmation follow-ups. Zero missed bookings.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💬</span>
+      <h4>Customer Service</h4>
+      <p>Responding to inquiries, handling complaints professionally, client follow-ups, and maintaining strong, lasting customer relationships.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📧</span>
+      <h4>Email Marketing</h4>
+      <p>Writing, designing, and sending targeted campaigns. Inbox management, lead nurturing, newsletters, and email sequence strategy.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎯</span>
+      <h4>Lead Generation & Sales</h4>
+      <p>Building prospect lists, cold calling, outreach messaging, and closing deals. I don't just find leads — I convert them.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <h4>Graphic Design & Social Media</h4>
+      <p>Creating graphics, posts, and social content. Managing profiles and keeping your brand presence sharp and consistent online.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏥</span>
+      <h4>Medical & Admin Support</h4>
+      <p>Patient scheduling, inbox management, data entry, and records management for healthcare providers and regulated environments.</p>
+    </div>
+  </div>
+
+  <div class="skills-cloud">
+    <span class="skill-tag featured">Cold Calling</span>
+    <span class="skill-tag featured">CRM Management</span>
+    <span class="skill-tag featured">Email Marketing</span>
+    <span class="skill-tag featured">Lead Generation</span>
+    <span class="skill-tag featured">Booking Software</span>
+    <span class="skill-tag">Data Entry</span>
+    <span class="skill-tag">Google Workspace</span>
+    <span class="skill-tag">Graphic Design</span>
+    <span class="skill-tag">Social Media</span>
+    <span class="skill-tag">ESL / Teaching</span>
+    <span class="skill-tag">Administrative Support</span>
+    <span class="skill-tag">Patient Scheduling</span>
+    <span class="skill-tag">Time Management</span>
+    <span class="skill-tag">Problem Solving</span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<hr class="divider">
+<div class="section" id="portfolio">
+  <div class="section-label">Proof of work</div>
+  <div class="section-title">Portfolio Highlights</div>
+  <p class="section-sub">Real outcomes from real work — not just tasks completed, but measurable results delivered.</p>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card wide">
+      <div class="p-top">
+        <div>
+          <div class="p-type">Sales & Business Development</div>
+          <div class="p-title">$5,000 in Revenue — Two Days</div>
+        </div>
+        <div class="p-icon">💰</div>
+      </div>
+      <div class="p-body">
+        <p class="p-desc">Working as a VA for a cleaning company, I proactively reached out to potential clients, handled inquiries from first contact to close, and generated $5,000 in new business within just two days. This was self-initiated — not a task assigned to me. I saw the opportunity, went after it, and delivered.</p>
+        <div class="p-result">$5,000 revenue · 2 days · <span>Zero prior pipeline — built from scratch</span></div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="p-top">
+        <div>
+          <div class="p-type">Commercial Contract</div>
+          <div class="p-title">Car Rental B2B Deal — Jackson, MS</div>
+        </div>
+        <div class="p-icon">🏢</div>
+      </div>
+      <div class="p-body">
+        <p class="p-desc">Identified and closed a commercial cleaning contract for a two-building car rental facility in Jackson, Mississippi. Managed outreach, negotiation, and onboarding — securing a stable, recurring account with twice-weekly service.</p>
+        <div class="p-result">2-building contract secured · <span>Twice-weekly recurring service</span></div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="p-top">
+        <div>
+          <div class="p-type">Operations Management</div>
+          <div class="p-title">Multi-State Scheduling — MS & TX</div>
+        </div>
+        <div class="p-icon">🗺️</div>
+      </div>
+      <div class="p-body">
+        <p class="p-desc">Currently managing scheduling, customer communications, and bookings for a US-based cleaning company across two states. The calendar is booked solid into next year on recurring clients — maintained with zero errors and constant coordination.</p>
+        <div class="p-result">12-month pipeline maintained · <span>Full recurring client retention</span></div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="p-top">
+        <div>
+          <div class="p-type">Healthcare Administration</div>
+          <div class="p-title">Medical Practice Virtual Assistant</div>
+        </div>
+        <div class="p-icon">🏥</div>
+      </div>
+      <div class="p-body">
+        <p class="p-desc">Provided administrative and scheduling support to a medical practice — handling patient appointments, inbox management, and general admin in a regulated, detail-critical environment where accuracy is non-negotiable.</p>
+        <div class="p-result">Healthcare VA · <span>Patient scheduling & practice admin</span></div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="p-top">
+        <div>
+          <div class="p-type">Lead Generation</div>
+          <div class="p-title">Cold Outreach & Prospect Pipelines</div>
+        </div>
+        <div class="p-icon">📬</div>
+      </div>
+      <div class="p-body">
+        <p class="p-desc">Built targeted prospect lists, wrote first-contact outreach, and managed cold calling campaigns on behalf of clients. Able to take a business from no pipeline to qualified leads ready for conversion.</p>
+        <div class="p-result">Multi-client outreach experience · <span>Cold calling + email sequences</span></div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="p-top">
+        <div>
+          <div class="p-type">Design & Social Media</div>
+          <div class="p-title">Visual Content & Brand Management</div>
+        </div>
+        <div class="p-icon">🎨</div>
+      </div>
+      <div class="p-body">
+        <p class="p-desc">Created graphics, marketing materials, and social media content for service industry clients. Managed accounts, built consistent brand presence, and drove engagement across platforms.</p>
+        <div class="p-result">Graphic design + social management · <span>Service industry clients</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<hr class="divider">
+<div class="section" id="experience">
+  <div class="section-label">Background</div>
+  <div class="section-title">Experience</div>
+  <p class="section-sub">Built through initiative and adaptability — every role has made me a stronger, more resourceful VA.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="t-meta">2024 – Present · Active</div>
+      <div class="t-company">US Cleaning Company — MS & TX</div>
+      <div class="t-role">Virtual Assistant · Operations & Sales</div>
+      <p class="t-desc">Managing scheduling, customer communications, and booking for a residential cleaning business across two states. Self-initiated a sales push that generated $5,000 in two days, and independently closed a 2-building commercial contract with a car rental facility in Jackson, MS. The company's calendar is now booked out through next year.</p>
+      <span class="t-tag active">Current role</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-meta">Early 2025</div>
+      <div class="t-company">Medical Practice</div>
+      <div class="t-role">Administrative Virtual Assistant</div>
+      <p class="t-desc">Supported daily operations for a healthcare provider — handling patient appointment scheduling, inbox management, and administrative coordination. Demonstrated the ability to operate in a high-accountability, detail-focused environment.</p>
+      <span class="t-tag gold">Healthcare</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-meta">Ongoing</div>
+      <div class="t-company">Freelance & Independent Projects</div>
+      <div class="t-role">Design · Email Marketing · Lead Gen · Social Media</div>
+      <p class="t-desc">Developed a broad skill set across graphic design, email marketing, social media management, and lead generation — applied across multiple industries. Self-taught, continuously growing, and always looking for the next challenge.</p>
+      <span class="t-tag gold">Multi-discipline</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="t-meta">Open to · Starting now</div>
+      <div class="t-company">New Clients — UK · Australia · Hawaii · and beyond</div>
+      <div class="t-role">Part-time VA · 10–25 hrs/week</div>
+      <p class="t-desc">Actively seeking a second client in any industry. Flexible scheduling, available for UK mornings, AU evenings, or US daytime. If you need someone reliable, initiative-driven, and results-focused — that's me.</p>
+      <span class="t-tag open">Available now</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section" id="contact">
+  <div class="cta-wrap">
+    <span class="cta-ornament">— Let's work together —</span>
+    <h2>Ready to hire a VA<br>who <em>delivers results?</em></h2>
+    <p>Scheduling, sales support, admin, design, lead generation — I bring everything to the table and then some. Let's talk.</p>
+    <a class="cta-email" href="mailto:therine.serenity@gmail.com">therine.serenity@gmail.com</a>
+    <div class="cta-buttons">
+      <a class="cta-btn primary" href="mailto:therine.serenity@gmail.com">Send me an email</a>
+      <a class="cta-btn" href="https://www.facebook.com" target="_blank">Facebook</a>
+      <a class="cta-btn" href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+      <a class="cta-btn" href="https://www.upwork.com" target="_blank">Upwork</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-wrap">
+  <footer>
+    <span>© 2026 <span class="footer-gold">Cath Mendoza</span> · Virtual Assistant · Philippines</span>
+    <span>Available for UK · AU · US · and beyond</span>
+  </footer>
+</div>
+
+</body>
+</html>
